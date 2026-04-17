@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "School Management API",
+    "description": "REST API for managing schools with proximity-based sorting.\n\nSetup:\n1. Set the baseUrl variable to your server URL (default: http://localhost:3000)\n2. Run the Add School requests to seed some data\n3. Use List Schools to verify the proximity sorting",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string",
+      "description": "Base URL of the API server"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        },
+        "description": "Check if the server is up"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"School Management API is running\",\n  \"version\": \"1.0.0\",\n  \"endpoints\": {\n    \"addSchool\": \"POST /addSchool\",\n    \"listSchools\": \"GET /listSchools?latitude=<lat>&longitude=<lng>\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Add School",
+      "item": [
+        {
+          "name": "Add School - Delhi Public School",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Delhi Public School\",\n  \"address\": \"Mathura Road, New Delhi, 110003\",\n  \"latitude\": 28.5595,\n  \"longitude\": 77.2588\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/addSchool",
+              "host": ["{{baseUrl}}"],
+              "path": ["addSchool"]
+            },
+            "description": "All four fields are required."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"success\": true,\n  \"message\": \"School added successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Delhi Public School\",\n    \"address\": \"Mathura Road, New Delhi, 110003\",\n    \"latitude\": 28.5595,\n    \"longitude\": 77.2588\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Add School - Kendriya Vidyalaya",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kendriya Vidyalaya\",\n  \"address\": \"Sector 8, R.K. Puram, New Delhi, 110022\",\n  \"latitude\": 28.5700,\n  \"longitude\": 77.1870\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/addSchool",
+              "host": ["{{baseUrl}}"],
+              "path": ["addSchool"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add School - Modern School",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Modern School\",\n  \"address\": \"Barakhamba Road, New Delhi, 110001\",\n  \"latitude\": 28.6289,\n  \"longitude\": 77.2210\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/addSchool",
+              "host": ["{{baseUrl}}"],
+              "path": ["addSchool"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add School - Validation Error",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"address\": \"Some Address\",\n  \"latitude\": 999,\n  \"longitude\": 77.22\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/addSchool",
+              "host": ["{{baseUrl}}"],
+              "path": ["addSchool"]
+            },
+            "description": "Empty name and out-of-range latitude - both should fail validation"
+          },
+          "response": [
+            {
+              "name": "422 Validation Failed",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    { \"field\": \"name\", \"message\": \"Name is required\" },\n    { \"field\": \"latitude\", \"message\": \"Latitude must be a number between -90 and 90\" }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "List Schools",
+      "item": [
+        {
+          "name": "List Schools - From Connaught Place",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listSchools?latitude=28.6315&longitude=77.2167",
+              "host": ["{{baseUrl}}"],
+              "path": ["listSchools"],
+              "query": [
+                { "key": "latitude",  "value": "28.6315", "description": "Connaught Place, New Delhi" },
+                { "key": "longitude", "value": "77.2167" }
+              ]
+            },
+            "description": "Returns all schools sorted by distance from Connaught Place."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Schools retrieved and sorted by proximity\",\n  \"user_location\": { \"latitude\": 28.6315, \"longitude\": 77.2167 },\n  \"total\": 3,\n  \"data\": [\n    {\n      \"id\": 3,\n      \"name\": \"Modern School\",\n      \"address\": \"Barakhamba Road, New Delhi, 110001\",\n      \"latitude\": 28.6289,\n      \"longitude\": 77.221,\n      \"distance_km\": 0.47\n    },\n    {\n      \"id\": 1,\n      \"name\": \"Delhi Public School\",\n      \"address\": \"Mathura Road, New Delhi, 110003\",\n      \"latitude\": 28.5595,\n      \"longitude\": 77.2588,\n      \"distance_km\": 8.23\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Kendriya Vidyalaya\",\n      \"address\": \"Sector 8, R.K. Puram, New Delhi, 110022\",\n      \"latitude\": 28.57,\n      \"longitude\": 77.187,\n      \"distance_km\": 9.15\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Schools - Missing Params",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listSchools",
+              "host": ["{{baseUrl}}"],
+              "path": ["listSchools"]
+            },
+            "description": "Should return 422 when latitude and longitude are missing"
+          },
+          "response": [
+            {
+              "name": "422 Validation Failed",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    { \"field\": \"latitude\",  \"message\": \"Latitude is required\" },\n    { \"field\": \"longitude\", \"message\": \"Longitude is required\" }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Schools - From Mumbai",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listSchools?latitude=19.0760&longitude=72.8777",
+              "host": ["{{baseUrl}}"],
+              "path": ["listSchools"],
+              "query": [
+                { "key": "latitude",  "value": "19.0760", "description": "Mumbai" },
+                { "key": "longitude", "value": "72.8777" }
+              ]
+            },
+            "description": "Tests the Haversine calculation over a long distance."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
