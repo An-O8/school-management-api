@@ -17,7 +17,7 @@ A REST API built with **Node.js**, **Express.js**, and **MySQL** that lets you a
 **Requirements:** Node.js v16+, MySQL 8+
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/An-O8/school-management-api
 cd school-management-api
 npm install
 cp .env.example .env
