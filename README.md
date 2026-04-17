@@ -4,7 +4,7 @@ A REST API built with **Node.js**, **Express.js**, and **MySQL** that lets you a
 
 ## Tech Stack
 
-- Node.js + Express.js v5
+- Node.js + Express.js v4
 - MySQL 8 (via `mysql2`)
 - `express-validator` for input validation
 - `xss` for sanitization
@@ -20,7 +20,8 @@ A REST API built with **Node.js**, **Express.js**, and **MySQL** that lets you a
 git clone https://github.com/An-O8/school-management-api
 cd school-management-api
 npm install
-cp .env.example .env
+cp .env.example .env        # Mac/Linux
+copy .env.example .env      # Windows
 ```
 
 Fill in your MySQL credentials in `.env`, then:
@@ -31,6 +32,14 @@ npm start      # production
 ```
 
 The database and table are created automatically on first run.
+
+---
+
+## Live API
+
+Base URL: `https://school-management-api-production-7e8f.up.railway.app`
+
+Postman Docs: https://documenter.getpostman.com/view/54088792/2sBXqDs3XK
 
 ---
 
@@ -128,9 +137,9 @@ Distance is calculated using the **Haversine formula** (great-circle distance, r
 
 ```
 src/
-├── config/database.js         # Connection pool + auto DB/table creation
-├── controllers/schoolController.js  # Business logic + distance calculation
-├── middleware/validators.js   # Validation + XSS sanitization
+├── config/database.js              # Connection pool + auto DB/table creation
+├── controllers/schoolController.js # Business logic + distance calculation
+├── middleware/validators.js        # Validation + XSS sanitization
 ├── routes/schoolRoutes.js
 ├── app.js
 └── server.js
@@ -143,7 +152,11 @@ docs/
 
 ## Testing
 
-Import `docs/SchoolManagement_postman_collection.json` into Postman and set `baseUrl` to `http://localhost:3000`. Add a few schools first, then call `listSchools` to verify the proximity sorting.
+Import `docs/SchoolManagement_postman_collection.json` into Postman and set `baseUrl` to:
+- `http://localhost:3000` for local testing
+- `https://school-management-api-production-7e8f.up.railway.app` for live testing
+
+Add a few schools first, then call `listSchools` to verify the proximity sorting.
 
 ---
 
