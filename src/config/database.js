@@ -2,33 +2,31 @@ const mysql = require("mysql2/promise");
 require("dotenv").config();
 
 const pool = mysql.createPool({
-  host: process.env.DB_HOST || "localhost",
-  port: process.env.DB_PORT || 3306,
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || "",
-  database: process.env.DB_NAME || "school_management",
+  host: process.env.MYSQLHOST || process.env.DB_HOST || "localhost",
+  port: process.env.MYSQLPORT || process.env.DB_PORT || 3306,
+  user: process.env.MYSQLUSER || process.env.DB_USER || "root",
+  password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD || "",
+  database: process.env.MYSQLDATABASE || process.env.DB_NAME || "school_management",
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
 });
 
 const initializeDatabase = async () => {
-  // using a separate connection here because the DB may not exist yet
   const connection = await mysql.createConnection({
-    host: process.env.DB_HOST || "localhost",
-    port: process.env.DB_PORT || 3306,
-    user: process.env.DB_USER || "root",
-    password: process.env.DB_PASSWORD || "",
+    host: process.env.MYSQLHOST || process.env.DB_HOST || "localhost",
+    port: process.env.MYSQLPORT || process.env.DB_PORT || 3306,
+    user: process.env.MYSQLUSER || process.env.DB_USER || "root",
+    password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD || "",
     multipleStatements: true,
   });
 
   try {
-    const dbName = process.env.DB_NAME || "school_management";
+    const dbName = process.env.MYSQLDATABASE || process.env.DB_NAME || "school_management";
 
     await connection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\``);
     await connection.query(`USE \`${dbName}\``);
 
-    // DECIMAL avoids floating point precision issues with coordinates
     await connection.query(`
       CREATE TABLE IF NOT EXISTS schools (
         id         INT AUTO_INCREMENT PRIMARY KEY,
